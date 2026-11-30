@@ -59,3 +59,7 @@ server.log
 # local tool indexes
 /.codegraph/
 /.qodo/
+
+# deploy script holds the server password -- never commit
+/deploy.py
+/deploy_config.json

@@ -3,7 +3,7 @@
 import type { Content } from "./data";
 
 // Set NEXT_PUBLIC_SITE_URL if the site moves; every canonical URL, the sitemap and llms.txt use it.
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://apekshacabservices.in").replace(/\/$/, "");
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.apekshacabservices.in").replace(/\/$/, "");
 export const SITE_NAME = "Apeksha Cab Services";
 export const BUSINESS_ID = `${SITE_URL}/#business`;
 
@@ -73,7 +73,7 @@ export function businessSchema(c: Content) {
     alternateName: ["Apeksha Cabs", "अपेक्षा कॅब सर्व्हिसेस"],
     description: SUMMARY,
     url: SITE_URL,
-    logo: `${SITE_URL}/icon.svg`,
+    logo: { "@type": "ImageObject", url: `${SITE_URL}/logo.png`, width: 512, height: 512 },
     image: `${SITE_URL}/opengraph-image`,
     telephone: phones[0],
     ...(c.contact.email ? { email: c.contact.email } : {}),
