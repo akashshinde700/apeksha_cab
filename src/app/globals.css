@@ -223,3 +223,8 @@ summary::-webkit-details-marker { display: none; }
 @keyframes dapple {
   to { background-position: -900px 0, -1300px 0, -1100px 0, -1600px 0; }
 }
+
+/* home hero: hide the maroon fill inside APEKSHA once the 3D cab has loaded behind it */
+#home[data-ready] .name-fallback {
+  opacity: 0;
+}

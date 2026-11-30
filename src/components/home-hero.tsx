@@ -34,13 +34,16 @@ function PuneClock() {
 // The opening frame: APEKSHA cut out of the night. Scrolling flies the camera through a letter.
 const WORD = "APEKSHA";
 
-// The opening frame: APEKSHA cut out of ivory, with the road playing through the letters. Letters
-// rise in one by one, the word tilts toward the pointer, and scrolling flies you through a letter.
+// Size of the word, in CSS so it is right from the first paint on every screen (no JS measuring):
+// 27% of the width, but never taller than 42% of the screen.
+const NAME_SIZE = "min(27vw, 42svh)";
+
+// The opening frame: APEKSHA cut out of ivory, with the road playing through the letters. The whole
+// word shows from the first frame (server HTML included), tilts toward the pointer, and scrolling
+// flies you through a letter.
 function NameMask({ p }: { p: MotionValue<number> }) {
   const measureRef = useRef<SVGTextElement>(null);
-  const [size, setSize] = useState({ w: 1440, h: 900 });
   const [origin, setOrigin] = useState("50% 50%");
-  const [xs, setXs] = useState<number[] | null>(null);
   const scale = useTransform(p, [0, 0.15], [1, 95], { ease: (t) => t * t * t });
   const opacity = useTransform(p, [0.12, 0.16], [1, 0]);
   const hint = useTransform(p, [0, 0.04], [1, 0]);
@@ -50,14 +53,13 @@ function NameMask({ p }: { p: MotionValue<number> }) {
   const ry = useSpring(0, { stiffness: 80, damping: 15 });
 
   useEffect(() => {
+    // only the zoom origin needs measuring: fly through the left stem of the "H", thick enough to
+    // swallow the screen when scaled up
     const measure = () => {
-      setSize({ w: window.innerWidth, h: window.innerHeight });
       requestAnimationFrame(() => {
         const t = measureRef.current;
         if (!t) return;
         try {
-          setXs([...WORD].map((_, i) => t.getExtentOfChar(i).x));
-          // fly through the left stem of the "H": thick enough to swallow the screen when scaled up
           const r = t.getExtentOfChar(5);
           setOrigin(`${r.x + r.width * 0.2}px ${r.y + r.height * 0.55}px`);
         } catch {}
@@ -77,35 +79,23 @@ function NameMask({ p }: { p: MotionValue<number> }) {
     };
   }, []);
 
-  const fs = Math.min(size.w * 0.27, size.h * 0.42);
-  const font = { fontSize: fs, fontWeight: 900, fontFamily: "var(--font-shoulders), Impact, sans-serif" };
+  const font = { style: { fontSize: NAME_SIZE }, fontWeight: 900, fontFamily: "var(--font-shoulders), Impact, sans-serif" };
   return (
     <motion.div style={{ opacity, display: gone }} className="pointer-events-none absolute inset-0 z-20">
+      {/* until the 3D cab is in, the letters show a deep maroon instead of an empty background */}
+      <div aria-hidden className="name-fallback absolute inset-0 bg-[radial-gradient(ellipse_at_50%_55%,#6b1f2c_0%,#3d0f18_55%,#2a0c13_100%)] transition-opacity duration-1000" />
       <div className="absolute inset-0" style={{ perspective: 1400 }}>
       <motion.div style={{ rotateX: rx, rotateY: ry }} className="absolute inset-0">
-      <motion.svg style={{ scale, transformOrigin: origin }} width={size.w} height={size.h} className="absolute inset-0 overflow-visible will-change-transform" aria-hidden>
+      <motion.svg style={{ scale, transformOrigin: origin }} width="100%" height="100%" className="absolute inset-0 overflow-visible will-change-transform" aria-hidden>
         <text ref={measureRef} x="50%" y="50%" textAnchor="middle" dominantBaseline="central" {...font} fill="none" visibility="hidden">
           {WORD}
         </text>
         <defs>
           <mask id="name-mask">
             <rect x="-15%" y="-15%" width="130%" height="130%" fill="white" />
-            {xs &&
-              [...WORD].map((ch, i) => (
-                <motion.text
-                  key={i}
-                  x={xs[i]}
-                  y="50%"
-                  dominantBaseline="central"
-                  {...font}
-                  fill="black"
-                  initial={{ y: fs * 0.7, opacity: 0 }}
-                  animate={{ y: 0, opacity: 1 }}
-                  transition={{ duration: 1.1, delay: 0.35 + i * 0.09, ease: [0.16, 1, 0.3, 1] }}
-                >
-                  {ch}
-                </motion.text>
-              ))}
+            <text x="50%" y="50%" textAnchor="middle" dominantBaseline="central" {...font} fill="black">
+              {WORD}
+            </text>
           </mask>
         </defs>
         <defs>
@@ -125,16 +115,16 @@ function NameMask({ p }: { p: MotionValue<number> }) {
       </motion.div>
       </div>
       {/* tilts with the pointer: a thin gold frame line the letters sit on */}
-      <div className="absolute inset-x-0 top-1/2 flex justify-center" style={{ marginTop: fs * 0.56 }} aria-hidden>
-        <motion.div initial={{ scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ delay: 0.2, duration: 1, ease: [0.16, 1, 0.3, 1] }} className="h-[3px] w-[70vw] origin-center rounded-full bg-gradient-to-r from-transparent via-plate to-transparent" />
+      <div className="absolute inset-x-0 top-1/2 flex justify-center" style={{ marginTop: `calc(${NAME_SIZE} * 0.56)` }} aria-hidden>
+        <div className="h-[3px] w-[70vw] origin-center rounded-full bg-gradient-to-r from-transparent via-plate to-transparent" />
       </div>
       <motion.div style={{ opacity: hint, display: hidden }} className="absolute inset-x-0 bottom-[11%] text-center">
-        <motion.p initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.35, duration: 0.6 }} className="font-mono text-[0.7rem] uppercase tracking-[0.35em] text-ink-soft">
+        <p className="font-mono text-[0.7rem] uppercase tracking-[0.35em] text-ink-soft">
           Cab services · Wagholi, Pune · 24×7
-        </motion.p>
-        <motion.span initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.6 }} className="mt-4 flex items-center justify-center gap-2 font-mono text-[0.7rem] uppercase tracking-[0.35em] text-saffron">
+        </p>
+        <span className="mt-4 flex items-center justify-center gap-2 font-mono text-[0.7rem] uppercase tracking-[0.35em] text-saffron">
           <ArrowDown className="h-4 w-4 animate-bounce" /> Scroll to step in
-        </motion.span>
+        </span>
       </motion.div>
     </motion.div>
   );
