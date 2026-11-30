@@ -1,0 +1,225 @@
+@import "tailwindcss";
+
+/* Palette — "Paithani": ivory and sand pages, deep maroon for dark sections, warm gold accents. Was "Saffron night": warm ivory paper for light sections, indigo night for dark ones,
+   Maharashtra cab-plate yellow and sodium-lamp saffron as the accents, vermilion for heat. */
+@theme {
+  --color-ivory: #fbf7f1;
+  --color-sand: #f3eadf;
+  --color-ink: #2a1a1d;
+  --color-ink-soft: #6e5a5d;
+  --color-night: #2a0c13;
+  --color-dusk: #4a1620;
+  --color-ridge: #6b2a35;
+  --color-fog: #c9b3a8;
+  --color-indigo: #5e1a26;
+  --color-plate: #c9a24a;
+  --color-saffron: #8b2635;
+  --color-vermilion: #a8323e;
+  --color-stone: #f7ede4;
+  --color-asphalt: #3a1119;
+  --color-tail: #c0392b;
+
+  /* aliases used by the admin panel (shared with the Aaisaheb codebase) */
+  --color-teal: #5e1a26;
+  --color-deep: #4a1620;
+  --color-gold: #c9a24a;
+  --color-bronze: #9c7a2e;
+  --color-wine: #8b2635;
+  --color-mint: #e3c77d;
+  --color-forest: #1f9d55;
+
+  --font-sans: var(--font-hanken), system-ui, sans-serif;
+  --font-display: var(--font-shoulders), Impact, sans-serif;
+  --font-mono: var(--font-martian), ui-monospace, monospace;
+  --font-marathi: var(--font-yatra), var(--font-hanken), sans-serif;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html {
+  background: var(--color-ivory);
+  color: var(--color-ink);
+  interpolate-size: allow-keywords;
+}
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+::selection {
+  background: var(--color-plate);
+  color: var(--color-asphalt);
+}
+:focus-visible {
+  outline: 3px solid var(--color-saffron);
+  outline-offset: 3px;
+}
+
+@utility text-sunrise {
+  background: linear-gradient(100deg, #e6cd85 0%, #c9a24a 55%, #9c7a2e 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+@utility bg-royal {
+  background-image: linear-gradient(120deg, #6b1f2c 0%, #5e1a26 55%, #3d0f18 100%);
+}
+@utility bg-deep {
+  background-image: linear-gradient(135deg, #5e1a26 0%, #4a1620 55%, #2a0c13 100%);
+}
+@utility mesh-light {
+  background-color: #faf7f2;
+  background-image:
+    radial-gradient(at 8% 10%, rgb(201 162 74 / 0.20) 0, transparent 45%),
+    radial-gradient(at 92% 18%, rgb(94 26 38 / 0.08) 0, transparent 45%),
+    radial-gradient(at 50% 100%, rgb(201 162 74 / 0.12) 0, transparent 55%);
+}
+@utility glass {
+  background: rgb(255 255 255 / 0.14);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border: 1px solid rgb(255 255 255 / 0.28);
+}
+/* Paper grain so big flat fills don't look digital */
+@utility grain {
+  position: relative;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.06;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+}
+
+/* Maharashtra commercial number plate */
+@utility plate {
+  background: linear-gradient(180deg, #ecd798 0%, #d4b05c 45%, #b8913d 100%);
+  color: #3a1119;
+  border-radius: 0.9rem;
+  box-shadow:
+    inset 0 0 0 2px #3a1119,
+    inset 0 0 0 6px #ecd798,
+    0 30px 60px -20px rgba(201, 162, 74, 0.45),
+    0 20px 35px -15px rgba(0, 0, 0, 0.6);
+}
+
+/* Headline "headlight sweep": a beam passes across the text as it enters */
+.sweep {
+  background: linear-gradient(100deg, currentColor 0 40%, #fff7df 48%, currentColor 56% 100%) 120% 0 / 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.is-in .sweep {
+  animation: sweep 1.6s var(--ease-out-expo) forwards;
+}
+@keyframes sweep {
+  to { background-position: -20% 0; }
+}
+
+/* Split-flap departures board */
+.flap {
+  display: inline-grid;
+  place-items: center;
+  width: 0.78em;
+  height: 1.15em;
+  margin-right: 0.06em;
+  border-radius: 0.12em;
+  background: linear-gradient(180deg, #23252f 0 49%, #0d0e13 49% 51%, #1b1d26 51% 100%);
+  box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.06), 0 1px 0 #000;
+  color: var(--color-stone);
+  line-height: 1;
+}
+.flap.tick { animation: flap 90ms linear; }
+@keyframes flap {
+  50% { transform: rotateX(-80deg); filter: brightness(0.6); }
+}
+
+/* Lane markings: .lane rushes toward you (vertical), .lane-h slides sideways */
+.lane {
+  background-image: linear-gradient(to bottom, rgb(255 255 255 / 0.9) 0 55%, transparent 55% 100%);
+  background-size: 100% 120px;
+  animation: lane 0.9s linear infinite;
+}
+@keyframes lane { to { background-position: 0 240px; } }
+.lane-h {
+  background: repeating-linear-gradient(90deg, var(--color-plate) 0 40px, transparent 40px 80px);
+  animation: lane-h 0.8s linear infinite;
+}
+@keyframes lane-h { to { background-position: -80px 0; } }
+
+.marquee { animation: marquee 60s linear infinite; }
+.marquee:hover { animation-play-state: paused; }
+.marquee-fast { animation: marquee 30s linear infinite; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+.kenburns { animation: kenburns 22s ease-in-out infinite alternate; }
+@keyframes kenburns {
+  from { transform: scale(1.05); }
+  to { transform: scale(1.18) translate3d(0, -1.5%, 0); }
+}
+
+.route-dash {
+  stroke-dasharray: 6 10;
+  animation: dash 1.6s linear infinite;
+}
+@keyframes dash { to { stroke-dashoffset: -32; } }
+
+/* Car cutout wheels: the sharp rim rotates; a motion-blur disc fades in at speed */
+.wheel .rim-sharp {
+  transform: rotate(var(--spin, 0deg));
+  will-change: transform;
+}
+.wheel .rim {
+  opacity: var(--wheel-blur, 0);
+  transition: opacity 0.4s;
+}
+@keyframes spin-wheel { to { transform: rotate(360deg); } }
+.spin-wheels .rim-sharp,
+.group:hover .spin-on-hover .rim-sharp {
+  animation: spin-wheel 0.9s linear infinite;
+}
+.spin-wheels { --wheel-blur: 0.35; }
+
+/* FAQ: native <details>, animated where supported */
+details::details-content {
+  block-size: 0;
+  overflow: hidden;
+  transition: block-size 0.5s var(--ease-out-expo), content-visibility 0.5s allow-discrete;
+}
+details[open]::details-content { block-size: auto; }
+summary::-webkit-details-marker { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .sweep { background-position: -20% 0; }
+}
+
+/* Behind the hero's letters while the 3D loads: a slow warm sweep instead of black */
+.hero-shimmer {
+  background: linear-gradient(110deg, #efe2d2 0%, #fbf7f1 40%, #e6cd85 50%, #fbf7f1 60%, #efe2d2 100%) 0 0 / 300% 100%;
+  animation: hero-shimmer 2.4s linear infinite;
+}
+@keyframes hero-shimmer { to { background-position: -300% 0; } }
+
+/* Dappled light passing over the cabin: two layers of soft shadow blobs sliding at different speeds */
+.dapple {
+  background-image:
+    radial-gradient(120px 80px at 20% 70%, rgba(40, 30, 20, 0.35), transparent 70%),
+    radial-gradient(200px 120px at 60% 80%, rgba(40, 30, 20, 0.3), transparent 70%),
+    radial-gradient(160px 100px at 85% 60%, rgba(40, 30, 20, 0.3), transparent 70%),
+    radial-gradient(260px 160px at 35% 90%, rgba(40, 30, 20, 0.25), transparent 70%);
+  background-size: 900px 100%, 1300px 100%, 1100px 100%, 1600px 100%;
+  animation: dapple 4s linear infinite;
+}
+@keyframes dapple {
+  to { background-position: -900px 0, -1300px 0, -1100px 0, -1600px 0; }
+}
