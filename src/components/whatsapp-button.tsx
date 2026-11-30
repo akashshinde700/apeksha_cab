@@ -15,7 +15,8 @@ export function WhatsAppButton() {
   const pathname = usePathname();
   const hide = hiddenOn === pathname;
   useEffect(() => {
-    const hero = document.getElementById("home");
+    // whichever hero is showing: the 3D film (desktop) or the photo hero (phones)
+    const hero = [...document.querySelectorAll<HTMLElement>("#home, #home-mobile")].find((e) => e.offsetHeight > 0);
     if (!hero) return;
     const on = () => setHiddenOn(hero.getBoundingClientRect().bottom > window.innerHeight * 0.5 ? pathname : null);
     on();

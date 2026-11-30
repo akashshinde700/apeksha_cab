@@ -63,3 +63,6 @@ server.log
 # deploy script holds the server password -- never commit
 /deploy.py
 /deploy_config.json
+
+# separate project (its own repo)
+/shriswamisamarthcabservice/

@@ -148,6 +148,16 @@ const CHAPTERS = [
 ];
 
 export function HomeHero() {
+  return (
+    <>
+      <h1 className="sr-only">Apeksha Cab Services — 24/7 cabs in Wagholi, Pune</h1>
+      <HeroFilm />
+    </>
+  );
+}
+
+// The scroll-driven film (cab outside → doors open → driver's seat), on phones and desktops alike.
+function HeroFilm() {
   const { contact } = useContent();
   // start the 3D files downloading with the page, not after three.js has loaded (see car-scene.tsx)
   preload("/models/env/sunny_country_road_512.hdr", { as: "fetch", crossOrigin: "anonymous" });
@@ -188,7 +198,6 @@ export function HomeHero() {
 
   return (
     <section ref={section} id="home" className="relative h-[520vh] bg-ivory text-stone">
-      <h1 className="sr-only">Apeksha Cab Services — 24/7 cabs in Wagholi, Pune</h1>
       <div className="hero-shimmer sticky top-0 h-svh overflow-hidden">
         <motion.video
           ref={video}

@@ -98,7 +98,9 @@ function contactShadow() {
   return m;
 }
 
-export function CarScene({ progress, className, onReady, screenAnchor }: { progress: React.RefObject<number>; className?: string; onReady?: (cabLoaded: boolean) => void; screenAnchor?: React.RefObject<HTMLElement | null> }) {
+// fullSky: after the cab is in, swap the 512px sky for the 6.4 MB 2k one. By default only on screens
+// 768px and wider: on a phone the small sky looks the same and saves 6 MB of data.
+export function CarScene({ progress, className, onReady, screenAnchor, fullSky }: { progress: React.RefObject<number>; className?: string; onReady?: (cabLoaded: boolean) => void; screenAnchor?: React.RefObject<HTMLElement | null>; fullSky?: boolean }) {
   const host = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -147,7 +149,9 @@ export function CarScene({ progress, className, onReady, screenAnchor }: { progr
     };
     let fullHdr = false;
     new HDRLoader().load("/models/env/sunny_country_road_512.hdr", (hdr) => (fullHdr ? hdr.dispose() : applyHdr(hdr)));
+    const wantFullSky = fullSky ?? window.matchMedia("(min-width: 768px)").matches;
     const loadFullHdr = () =>
+      wantFullSky &&
       new HDRLoader().load("/models/env/sunny_country_road_2k.hdr", (hdr) => {
         fullHdr = true;
         applyHdr(hdr);
