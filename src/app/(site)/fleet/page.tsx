@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { breadcrumbSchema, jsonLd, pageMetadata } from "@/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Briefcase, Check, Users } from "lucide-react";
@@ -7,12 +8,13 @@ import { PageHero } from "@/components/page-hero";
 import { Reveal, TiltCard } from "@/components/motion";
 import { Cta } from "@/components/cta";
 
-export const metadata: Metadata = { title: "Our Fleet" };
+export const metadata: Metadata = pageMetadata("/fleet");
 
 export default async function FleetPage() {
   const { fleet, routes, pages } = await getContent();
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(breadcrumbSchema("/fleet", "Fleet"))} />
       <PageHero image={pages.fleet.hero} code="Fleet · 4 & 7 seats" title="Two cars." accent="Every trip covered." text="A sedan for quick city and airport runs, a 7-seater for families and outstation. Both air-conditioned, both with a verified driver." />
 
       {fleet.map((car, i) => (

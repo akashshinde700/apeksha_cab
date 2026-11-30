@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { breadcrumbSchema, jsonLd, pageMetadata, faqSchema } from "@/lib/seo";
 import Image from "next/image";
 import { Plus } from "lucide-react";
 import { getContent } from "@/lib/content";
@@ -7,12 +8,14 @@ import { Heading, Reveal, TiltCard } from "@/components/motion";
 import { Why } from "@/components/why";
 import { Cta } from "@/components/cta";
 
-export const metadata: Metadata = { title: "About" };
+export const metadata: Metadata = pageMetadata("/about");
 
 export default async function AboutPage() {
-  const { pages, faqs, contact } = await getContent();
+  const content = await getContent();
+  const { pages, faqs, contact } = content;
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd([breadcrumbSchema("/about", "About & FAQ"), faqSchema(content)])} />
       <PageHero image={pages.about.hero} code="अपेक्षा · Expectation" title="Built on" accent="one expectation." text="Apeksha means expectation in Marathi. Ours is simple: the car is on time, clean, and driven well." />
       <section className="mesh-light grain py-28">
         <div className="mx-auto grid max-w-7xl items-center gap-16 px-6 md:grid-cols-2 md:px-10">

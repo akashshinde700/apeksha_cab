@@ -6,10 +6,12 @@ import { Why } from "@/components/why";
 import { Receipts } from "@/components/receipts";
 import { DestinationStrip } from "@/components/destination-strip";
 import { Cta } from "@/components/cta";
-import { getContent } from "@/lib/content";
+import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = pageMetadata("/");
 
 export default async function Home() {
-  const { pages } = await getContent();
   return (
     <>
       <HomeHero />

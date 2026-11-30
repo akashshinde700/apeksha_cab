@@ -5,11 +5,14 @@ import { ContentProvider } from "@/components/content-provider";
 import { Tracker } from "@/components/tracker";
 import { WhatsAppButton } from "@/components/whatsapp-button";
 import { getContent, isPreviewing } from "@/lib/content";
+import { businessSchema, jsonLd, websiteSchema } from "@/lib/seo";
 
 // Public site chrome. /admin sits outside this group, so it gets none of it.
 export default async function SiteLayout({ children }: { children: React.ReactNode }) {
+  const content = await getContent();
   return (
-    <ContentProvider value={await getContent()}>
+    <ContentProvider value={content}>
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd([businessSchema(content), websiteSchema])} />
       <SmoothScroll />
       <Navbar />
       <main>{children}</main>

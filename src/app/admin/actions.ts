@@ -41,6 +41,8 @@ export async function save(_: SaveState, formData: FormData): Promise<SaveState>
     return { error: "Could not save on the server (is the disk writable?)." };
   }
   revalidatePath("/", "layout"); // every public page re-renders with the new content
+  revalidatePath("/llms.txt"); // and the AI-assistant summary
+  revalidatePath("/opengraph-image"); // and the share preview card
   return { ok: true, savedAt: new Date().toLocaleTimeString("en-IN") };
 }
 

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { breadcrumbSchema, jsonLd, pageMetadata, routesSchema } from "@/lib/seo";
 import { getContent } from "@/lib/content";
 import { PageHero } from "@/components/page-hero";
 import { Heading } from "@/components/motion";
@@ -6,12 +7,14 @@ import { RouteJourney } from "@/components/route-journey";
 import { DistanceRuler } from "@/components/distance-ruler";
 import { Cta } from "@/components/cta";
 
-export const metadata: Metadata = { title: "Outstation Routes" };
+export const metadata: Metadata = pageMetadata("/routes");
 
 export default async function RoutesPage() {
-  const { pages } = await getContent();
+  const content = await getContent();
+  const { pages } = content;
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd([breadcrumbSchema("/routes", "Outstation Routes"), routesSchema(content)])} />
       <PageHero image={pages.routes.hero} code="Outstation · from Pune" title="Pune to" accent="anywhere in Maharashtra." text="One way or round trip, ghats or expressway. Pick a route for the distance and drive time, then ask us for the fare." />
 
       <section className="bg-ivory py-24 md:py-32">

@@ -1,16 +1,18 @@
 import type { Metadata } from "next";
+import { breadcrumbSchema, jsonLd, pageMetadata } from "@/lib/seo";
 import { getContent } from "@/lib/content";
 import { PageHero } from "@/components/page-hero";
 import { Heading, Reveal } from "@/components/motion";
 import { BaseCard, BookingTiles, TicketFromLink } from "@/components/contact-blocks";
 
-export const metadata: Metadata = { title: "Book a Cab" };
+export const metadata: Metadata = pageMetadata("/contact");
 
 export default async function ContactPage() {
   const { pages } = await getContent();
 
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(breadcrumbSchema("/contact", "Book a Cab"))} />
       <PageHero image={pages.contact.hero} code="Book · 24 × 7" title="Tell us where." accent="We'll bring the car." text="Call, WhatsApp or fill the ticket. We confirm the car, the driver and the fare, usually within minutes." />
 
       <section className="bg-ivory py-24 md:py-32">
