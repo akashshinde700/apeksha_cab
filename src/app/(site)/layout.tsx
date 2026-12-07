@@ -17,6 +17,8 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
       <Navbar />
       <main>{children}</main>
       <Footer />
+      {/* room under the footer for the phone booking bar */}
+      <div aria-hidden className="h-24 md:hidden" />
       <WhatsAppButton />
       <Tracker />
       {(await isPreviewing()) && (

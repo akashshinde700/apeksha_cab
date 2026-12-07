@@ -42,6 +42,7 @@ const NAME_SIZE = "min(27vw, 42svh)";
 // word shows from the first frame (server HTML included), tilts toward the pointer, and scrolling
 // flies you through a letter.
 function NameMask({ p }: { p: MotionValue<number> }) {
+  const { contact } = useContent();
   const measureRef = useRef<SVGTextElement>(null);
   const [origin, setOrigin] = useState("50% 50%");
   const scale = useTransform(p, [0, 0.15], [1, 95], { ease: (t) => t * t * t });
@@ -118,13 +119,22 @@ function NameMask({ p }: { p: MotionValue<number> }) {
       <div className="absolute inset-x-0 top-1/2 flex justify-center" style={{ marginTop: `calc(${NAME_SIZE} * 0.56)` }} aria-hidden>
         <div className="h-[3px] w-[70vw] origin-center rounded-full bg-gradient-to-r from-transparent via-plate to-transparent" />
       </div>
-      <motion.div style={{ opacity: hint, display: hidden }} className="absolute inset-x-0 bottom-[11%] text-center">
+      <motion.div style={{ opacity: hint, display: hidden }} className="absolute inset-x-0 bottom-[11%] text-center md:bottom-[5%]">
         <p className="font-mono text-[0.7rem] uppercase tracking-[0.35em] text-ink-soft">
           Cab services · Wagholi, Pune · 24×7
         </p>
         <span className="mt-4 flex items-center justify-center gap-2 font-mono text-[0.7rem] uppercase tracking-[0.35em] text-saffron">
           <ArrowDown className="h-4 w-4 animate-bounce" /> Scroll to step in
         </span>
+        {/* desktops: book straight from the first frame (phones have the fixed booking bar) */}
+        <div className="pointer-events-auto mt-7 hidden justify-center gap-4 md:flex">
+          <a href={`tel:${contact.phone}`} className="flex items-center gap-3 rounded-full bg-plate px-8 py-4 text-lg font-black text-asphalt shadow-[0_0_40px_-6px_var(--color-plate)] transition-transform hover:-translate-y-0.5">
+            <Phone className="h-5 w-5" /> Call Now · {contact.phoneDisplay}
+          </a>
+          <a href={waLink(contact.whatsapp, "Hi, I want to book a cab. Please share the fare.")} target="_blank" rel="noreferrer" className="flex items-center gap-3 rounded-full bg-[#128c7e] px-8 py-4 text-lg font-black text-white transition-transform hover:-translate-y-0.5">
+            <MessageCircle className="h-5 w-5" /> WhatsApp
+          </a>
+        </div>
       </motion.div>
     </motion.div>
   );

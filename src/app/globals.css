@@ -228,3 +228,16 @@ summary::-webkit-details-marker { display: none; }
 #home[data-ready] .name-fallback {
   opacity: 0;
 }
+
+/* the phone icon on the call button gives a small ring now and then */
+@keyframes ring {
+  0%, 70%, 100% { transform: rotate(0); }
+  74% { transform: rotate(-14deg); }
+  78% { transform: rotate(12deg); }
+  82% { transform: rotate(-10deg); }
+  86% { transform: rotate(8deg); }
+  90% { transform: rotate(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  [class*="animate-[ring"] { animation: none !important; }
+}
