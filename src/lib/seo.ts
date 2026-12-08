@@ -59,7 +59,8 @@ export function pageMetadata(path: SeoPath) {
 
 const parseAddress = (address: string) => {
   const postalCode = /\b\d{6}\b/.exec(address)?.[0];
-  const street = address.split(/,|–/)[0].trim();
+  // everything before ", Pune": "Near Waves Cooperative Society, Sai Satyam Park, Wagholi"
+  const street = address.split(/,\s*Pune/i)[0].trim();
   return { street, postalCode };
 };
 
@@ -82,7 +83,7 @@ export function businessSchema(c: Content) {
     ...(c.contact.email ? { email: c.contact.email } : {}),
     address: {
       "@type": "PostalAddress",
-      streetAddress: `${street}, Wagholi`,
+      streetAddress: street,
       addressLocality: "Pune",
       addressRegion: "Maharashtra",
       ...(postalCode ? { postalCode } : {}),

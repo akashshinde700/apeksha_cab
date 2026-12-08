@@ -10,7 +10,8 @@ const CONTACT = {
   phone2Display: "",
   whatsapp: "918379902432",
   email: "", // TODO(client): their current site shows a demo address; add the real one from /admin
-  address: "Sai Satyam Park, Wagholi, Pune – 412207",
+  // written as on the Google Business Profile, so name/address/phone match everywhere
+  address: "Near Waves Cooperative Society, Sai Satyam Park, Wagholi, Pune – 412207",
   city: "Wagholi, Pune",
 };
 
