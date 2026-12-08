@@ -81,16 +81,16 @@ const SERVICES = [
 ];
 
 // Real 5-star reviews from the Google Business Profile, newest first, worded as posted. Reviews that
-// Google cuts short ("View full review") keep their first full sentence only; nothing is added.
+// Google cuts short ("View full review") keep their first full sentence, marked with "…"; nothing is added.
 // Left out on purpose: reviews by people connected to the business, and ones without text.
 const REVIEWS = [
-  { name: "Laxman Mundhe", role: "Google review · 5★", trip: "Pune → Nagpur", text: "We booked Apeksha Cab Services for our Pune to Nagpur journey, and the entire experience was wonderful and comfortable." },
+  { name: "Laxman Mundhe", role: "Google review · 5★", trip: "Pune → Nagpur", text: "We booked Apeksha Cab Services for our Pune to Nagpur journey, and the entire experience was wonderful and comfortable. …" },
   { name: "Chetan Chavan", role: "Google review · 5★", trip: "", text: "It's very good experience. Cab was very clean." },
   { name: "Bidisha Sinha", role: "Local Guide · Google review · 5★", trip: "", text: "Very courteous driver and well-maintained cab. Five stars!" },
   { name: "Avinash Rajwanshi", role: "Google review · 5★", trip: "", text: "One of the best and reliable cab service accross pune, drivers are way polite and punctual and they are perfect at what they do, definitely recommend able" },
   { name: "Rohit R. Patil", role: "Google review · 5★", trip: "", text: "He is a amazing and kind human being. His driving skill is very good. He is professional at his profession. Highly recommended" },
-  { name: "Balaji Jadhav", role: "Google review · 5★", trip: "", text: "I had a wonderful experience with Apeksha Cab Services." },
-  { name: "Kaushal C", role: "Google review · 5★", trip: "", text: "Always have a great experience with overall process of booking the trip till returning back home." },
+  { name: "Balaji Jadhav", role: "Google review · 5★", trip: "", text: "I had a wonderful experience with Apeksha Cab Services. …" },
+  { name: "Kaushal C", role: "Google review · 5★", trip: "", text: "Always have a great experience with overall process of booking the trip till returning back home. …" },
   { name: "Vishal Gosavi", role: "Google review · 5★", trip: "", text: "Great service Polite driver, clean cab, and a smooth ride. Highly recommended 👍" },
 ];
 
@@ -115,10 +115,11 @@ const FAQS = [
   { q: "Which areas do you serve?", a: "Wagholi and the whole of Pune city for local rides, Pune Airport and Pune railway station transfers, and outstation trips anywhere in Maharashtra." },
 ];
 
+// Only facts a customer can check: hours, the Google rating (linked to the profile), the routes listed.
 const STATS = [
-  { value: 500, suffix: "+", label: "Happy customers" },
-  { value: 98, suffix: "%", label: "Customer satisfaction" },
-  { value: 10, suffix: "+", label: "Years on Pune roads" },
+  { value: 24, suffix: "×7", label: "Pickups, day and night" },
+  { value: 5, suffix: ".0★", label: "Rating on Google" },
+  { value: 8, suffix: "", label: "Outstation routes listed" },
 ];
 
 const DESTINATIONS = [

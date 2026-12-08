@@ -63,6 +63,9 @@ export function Receipts() {
             <br /> receipts.
           </Heading>
           <p className="mt-6 max-w-sm text-ink-soft">Real reviews our riders left on Google. Drag the top one away, or flip through.</p>
+          <p className="mt-3 max-w-sm text-sm font-semibold text-ink">
+            Listed on Google as <span className="text-wine">Apeksha Tours and Travels</span> — the same business.
+          </p>
           <button onClick={next} className="mt-8 flex items-center gap-3 rounded-full border border-ink/25 px-6 py-3.5 font-bold transition-colors hover:border-ink hover:bg-ink hover:text-plate">
             <RotateCw className="h-4 w-4" /> Next receipt
           </button>
