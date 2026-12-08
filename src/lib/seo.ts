@@ -34,7 +34,7 @@ export const PAGE_SEO = {
   },
   "/contact": {
     title: "Book a Cab in Pune — Call, WhatsApp or Online",
-    description: "Book your cab in Wagholi and Pune 24/7. Call +91 70302 62295, WhatsApp us, or fill the booking ticket — we confirm the car, driver and fare within minutes.",
+    description: "Book your cab in Wagholi and Pune 24/7. Call +91 83799 02432, WhatsApp us, or fill the booking ticket — we confirm the car, driver and fare within minutes.",
   },
 } as const;
 export type SeoPath = keyof typeof PAGE_SEO;

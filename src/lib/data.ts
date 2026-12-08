@@ -3,11 +3,12 @@
 // Facts (phones, address, services, FAQ, reviews) come from the current apekshacabservices.in.
 
 const CONTACT = {
-  phone: "+917030262295",
-  phoneDisplay: "+91 70302 62295",
-  phone2: "+918379902432",
-  phone2Display: "+91 83799 02432",
-  whatsapp: "917030262295",
+  // the mobile number on the business's Udyam registration; the only number shown on the site
+  phone: "+918379902432",
+  phoneDisplay: "+91 83799 02432",
+  phone2: "",
+  phone2Display: "",
+  whatsapp: "918379902432",
   email: "", // TODO(client): their current site shows a demo address; add the real one from /admin
   address: "Sai Satyam Park, Wagholi, Pune – 412207",
   city: "Wagholi, Pune",
@@ -96,7 +97,7 @@ const FAQS = [
   { q: "Can I cancel or reschedule?", a: "Yes, contact us. Tell us as early as you can to avoid cancellation charges." },
   { q: "Do you track flights for airport pickup?", a: "Yes. We track your flight timing for Pune Airport pickups so the driver is there when you land." },
   // Asked the way people ask Google and AI assistants. Facts only from the routes and services above.
-  { q: "Can I book a cab in Wagholi late at night or early in the morning?", a: "Yes. Apeksha Cab Services runs 24/7 from Wagholi, Pune, including early-morning airport drops and late-night pickups. Call or WhatsApp +91 70302 62295." },
+  { q: "Can I book a cab in Wagholi late at night or early in the morning?", a: "Yes. Apeksha Cab Services runs 24/7 from Wagholi, Pune, including early-morning airport drops and late-night pickups. Call or WhatsApp +91 83799 02432." },
   { q: "How far is Pune to Mumbai by cab?", a: "About 150 km, roughly 3 hours by the Mumbai–Pune Expressway, depending on traffic. We do Pune to Mumbai one way or round trip in a sedan or a 7-seater SUV." },
   { q: "Do you have one-way cabs from Pune to Lonavala, Shirdi or Nashik?", a: "Yes. One-way and round-trip cabs from Pune to Lonavala (about 65 km), Shirdi (about 185 km), Nashik (about 210 km) and other cities across Maharashtra." },
   { q: "Do you have a 7-seater cab in Pune?", a: "Yes. Our SUV/MUV (Toyota Innova Crysta or similar) seats 7 plus the driver and has a large boot, good for families, functions and outstation trips." },

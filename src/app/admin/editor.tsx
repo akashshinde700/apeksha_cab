@@ -301,11 +301,11 @@ export function Editor({ initial, hasDraft, newEnquiries }: { initial: Content; 
 
             {tab === "Contact" && (
               <Card {...cardProps} title="Contact details" spots={SPOTS.contact} help="Used everywhere people call, WhatsApp or email you — including booking requests from the contact form.">
-                <Field label="Phone shown on site" value={c.contact.phoneDisplay} onChange={(v) => edit((d) => { d.contact.phoneDisplay = v; })} hint="How the number is written, e.g. +91 70302 62295" />
-                <Field label="Phone for calling" value={c.contact.phone} onChange={(v) => edit((d) => { d.contact.phone = v; })} hint="With country code, no spaces, e.g. +917030262295" />
+                <Field label="Phone shown on site" value={c.contact.phoneDisplay} onChange={(v) => edit((d) => { d.contact.phoneDisplay = v; })} hint="How the number is written, e.g. +91 83799 02432" />
+                <Field label="Phone for calling" value={c.contact.phone} onChange={(v) => edit((d) => { d.contact.phone = v; })} hint="With country code, no spaces, e.g. +918379902432" />
                 <Field label="Second phone shown" value={c.contact.phone2Display} onChange={(v) => edit((d) => { d.contact.phone2Display = v; })} hint="Leave both second-phone fields empty to hide it" />
                 <Field label="Second phone for calling" value={c.contact.phone2} onChange={(v) => edit((d) => { d.contact.phone2 = v; })} />
-                <Field label="WhatsApp number" value={c.contact.whatsapp} onChange={(v) => edit((d) => { d.contact.whatsapp = v; })} hint="Digits only with country code, e.g. 917030262295" />
+                <Field label="WhatsApp number" value={c.contact.whatsapp} onChange={(v) => edit((d) => { d.contact.whatsapp = v; })} hint="Digits only with country code, e.g. 918379902432" />
                 <Field label="Email" type="email" value={c.contact.email} onChange={(v) => edit((d) => { d.contact.email = v; })} hint="Leave empty to hide" />
                 <div className="sm:col-span-2">
                   <Field label="Address" value={c.contact.address} onChange={(v) => edit((d) => { d.contact.address = v; })} hint="Also used for the map on the Contact page" />
