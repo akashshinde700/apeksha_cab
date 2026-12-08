@@ -31,7 +31,7 @@ export default async function AboutPage() {
               <br /> known by heart.
             </Heading>
             <p className="mt-6 text-lg leading-relaxed text-ink-soft">
-              Apeksha Cab Services has served Pune and the surrounding areas from Wagholi for over ten years, with reliable, comfortable and affordable rides. Airport at 4 a.m., a corporate day across Hinjewadi, or a weekend over the ghats to Mahabaleshwar: the same professional drivers and well-kept cars.
+              Apeksha Cab Services (registered as Apeksha Tours and Travels) has served Pune and the surrounding areas from Wagholi for over ten years, with reliable, comfortable and affordable rides. Airport at 4 a.m., a corporate day across Hinjewadi, or a weekend over the ghats to Mahabaleshwar: the same professional drivers and well-kept cars.
             </p>
             <p className="mt-4 text-lg leading-relaxed text-ink-soft">We pride ourselves on punctuality, safety and customer satisfaction. Book by call, WhatsApp or the form, any hour of the day.</p>
           </Reveal>

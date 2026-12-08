@@ -1,7 +1,7 @@
 // /llms.txt (llmstxt.org): a plain summary of the business for AI assistants and answer engines,
 // built from the published content so it always matches the site. Regenerated when /admin publishes.
 import { getPublished } from "@/lib/content";
-import { PAGE_SEO, SITE_NAME, SITE_URL, SUMMARY } from "@/lib/seo";
+import { LEGAL_NAME, PAGE_SEO, SITE_NAME, SITE_URL, SUMMARY } from "@/lib/seo";
 
 export const dynamic = "force-static";
 
@@ -13,6 +13,7 @@ export async function GET() {
 
 > ${SUMMARY}
 
+- Registered name: ${LEGAL_NAME}
 - Address: ${c.contact.address}, Maharashtra, India
 - Phone: ${phones} (calls and WhatsApp, 24 hours a day, 7 days a week)
 - WhatsApp: https://wa.me/${c.contact.whatsapp}${c.contact.email ? `\n- Email: ${c.contact.email}` : ""}

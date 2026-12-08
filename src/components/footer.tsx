@@ -2,6 +2,7 @@ import Link from "next/link";
 import { CREDITS, NAV } from "@/lib/data";
 import { getContent } from "@/lib/content";
 import { Logo } from "./navbar";
+import { LEGAL_NAME } from "@/lib/seo";
 
 export async function Footer() {
   const { contact } = await getContent();
@@ -40,7 +41,7 @@ export async function Footer() {
           {CREDITS.length > 0 && " Photos: " + CREDITS.map(([what, who, lic]) => `${what} — ${who} (${lic})`).join(" · ")}
         </p>
       </details>
-      <div className="border-t border-white/10 py-6 text-center text-xs text-stone/40">© {new Date().getFullYear()} Apeksha Cab Services</div>
+      <div className="border-t border-white/10 py-6 text-center text-xs text-stone/40">© {new Date().getFullYear()} Apeksha Cab Services · {LEGAL_NAME}, Wagholi, Pune</div>
     </footer>
   );
 }

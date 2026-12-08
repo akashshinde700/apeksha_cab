@@ -5,6 +5,8 @@ import type { Content } from "./data";
 // Set NEXT_PUBLIC_SITE_URL if the site moves; every canonical URL, the sitemap and llms.txt use it.
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.apekshacabservices.in").replace(/\/$/, "");
 export const SITE_NAME = "Apeksha Cab Services";
+// The name on the business's Udyam (MSME) registration
+export const LEGAL_NAME = "Apeksha Tours and Travels";
 export const BUSINESS_ID = `${SITE_URL}/#business`;
 
 // One line that answers "what is this and where": reused by meta tags, llms.txt and the schema.
@@ -70,7 +72,8 @@ export function businessSchema(c: Content) {
     "@type": ["TaxiService", "LocalBusiness"],
     "@id": BUSINESS_ID,
     name: SITE_NAME,
-    alternateName: ["Apeksha Cabs", "अपेक्षा कॅब सर्व्हिसेस"],
+    legalName: LEGAL_NAME,
+    alternateName: [LEGAL_NAME, "Apeksha Cabs", "अपेक्षा कॅब सर्व्हिसेस", "अपेक्षा टूर्स अँड ट्रॅव्हल्स"],
     description: SUMMARY,
     url: SITE_URL,
     logo: { "@type": "ImageObject", url: `${SITE_URL}/logo.png`, width: 512, height: 512 },
