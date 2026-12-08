@@ -80,12 +80,23 @@ const SERVICES = [
   { code: "TUR", title: "Tourist Packages", image: "/images/trimbakeshwar.webp", desc: "Forts, ghats and temples, as a day trip or a weekend." },
 ];
 
+// Real 5-star reviews from the Google Business Profile, newest first, worded as posted. Reviews that
+// Google cuts short ("View full review") keep their first full sentence only; nothing is added.
+// Left out on purpose: reviews by people connected to the business, and ones without text.
 const REVIEWS = [
-  { name: "Rajesh Kumar", role: "Business executive", trip: "Airport transfers", text: "Excellent service! The driver was punctual and professional. I use Apeksha Cabs for all my airport trips." },
-  { name: "Priya Sharma", role: "Software engineer", trip: "City rides", text: "Very reliable and affordable. The booking process is smooth and the drivers are always courteous." },
-  { name: "Amit Patel", role: "Teacher", trip: "Regular, 2+ years", text: "Best cab service in Pune! Clean vehicles, professional drivers, and transparent pricing. Been using them for over 2 years." },
-  { name: "Sneha Desai", role: "Marketing manager", trip: "Pune → Lonavala", text: "Fantastic experience for my outstation trip to Lonavala. The driver knew the routes and was very helpful." },
+  { name: "Laxman Mundhe", role: "Google review · 5★", trip: "Pune → Nagpur", text: "We booked Apeksha Cab Services for our Pune to Nagpur journey, and the entire experience was wonderful and comfortable." },
+  { name: "Chetan Chavan", role: "Google review · 5★", trip: "", text: "It's very good experience. Cab was very clean." },
+  { name: "Bidisha Sinha", role: "Local Guide · Google review · 5★", trip: "", text: "Very courteous driver and well-maintained cab. Five stars!" },
+  { name: "Avinash Rajwanshi", role: "Google review · 5★", trip: "", text: "One of the best and reliable cab service accross pune, drivers are way polite and punctual and they are perfect at what they do, definitely recommend able" },
+  { name: "Rohit R. Patil", role: "Google review · 5★", trip: "", text: "He is a amazing and kind human being. His driving skill is very good. He is professional at his profession. Highly recommended" },
+  { name: "Balaji Jadhav", role: "Google review · 5★", trip: "", text: "I had a wonderful experience with Apeksha Cab Services." },
+  { name: "Kaushal C", role: "Google review · 5★", trip: "", text: "Always have a great experience with overall process of booking the trip till returning back home." },
+  { name: "Vishal Gosavi", role: "Google review · 5★", trip: "", text: "Great service Polite driver, clean cab, and a smooth ride. Highly recommended 👍" },
 ];
+
+// Google Business Profile: all reviews, and the "write a review" form
+export const GOOGLE_REVIEWS_URL = "https://share.google/cKuMbtG4zsW3gprLY";
+export const GOOGLE_WRITE_REVIEW_URL = "https://g.page/r/CYaRRyYzc4LUEAE/review";
 
 const FAQS = [
   { q: "How do I book a cab?", a: "Use the booking form, call us, or message us on WhatsApp. Tell us pickup, destination, date and time, and we confirm your booking." },

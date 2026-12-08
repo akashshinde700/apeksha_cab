@@ -2,8 +2,8 @@
 
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { RotateCw } from "lucide-react";
-import type { Content } from "@/lib/data";
+import { ExternalLink, PenLine, RotateCw, Star } from "lucide-react";
+import { GOOGLE_REVIEWS_URL, GOOGLE_WRITE_REVIEW_URL, type Content } from "@/lib/data";
 import { useContent } from "./content-provider";
 import { Heading } from "./motion";
 
@@ -26,8 +26,18 @@ function Receipt({ r, n }: { r: Content["reviews"][number]; n: number }) {
         <dd>#{String(n + 1).padStart(4, "0")}</dd>
         <dt className="text-asphalt/50">Rider</dt>
         <dd>{r.name}</dd>
-        <dt className="text-asphalt/50">Trip</dt>
-        <dd>{r.trip}</dd>
+        {r.trip && (
+          <>
+            <dt className="text-asphalt/50">Trip</dt>
+            <dd>{r.trip}</dd>
+          </>
+        )}
+        <dt className="text-asphalt/50">Rating</dt>
+        <dd className="flex gap-0.5 text-[#c9a24a]" aria-label="5 out of 5 stars">
+          {[0, 1, 2, 3, 4].map((s) => (
+            <Star key={s} className="h-3.5 w-3.5 fill-current" />
+          ))}
+        </dd>
       </dl>
       <hr className="my-4 border-t-2 border-dashed border-asphalt/30" />
       <blockquote className="font-sans text-lg font-medium leading-snug md:text-xl">“{r.text}”</blockquote>
@@ -48,17 +58,25 @@ export function Receipts() {
     <section id="reviews" className="relative overflow-hidden bg-sand py-28 md:py-40">
       <div className="mx-auto grid max-w-7xl items-center gap-16 px-5 md:px-10 lg:grid-cols-[1fr_1.1fr]">
         <div>
-          <Heading tag="Reviews · from the receipt roll">
+          <Heading tag="Reviews · on Google">
             Kept the
             <br /> receipts.
           </Heading>
-          <p className="mt-6 max-w-sm text-ink-soft">What riders said after the trip. Drag the top one away, or flip through.</p>
+          <p className="mt-6 max-w-sm text-ink-soft">Real reviews our riders left on Google. Drag the top one away, or flip through.</p>
           <button onClick={next} className="mt-8 flex items-center gap-3 rounded-full border border-ink/25 px-6 py-3.5 font-bold transition-colors hover:border-ink hover:bg-ink hover:text-plate">
             <RotateCw className="h-4 w-4" /> Next receipt
           </button>
           <p className="mt-4 font-mono text-xs text-ink-soft" aria-live="polite">
             {order[0] + 1} / {REVIEWS.length}
           </p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <a href={GOOGLE_REVIEWS_URL} target="_blank" rel="noreferrer" className="flex items-center gap-2 rounded-full bg-ink px-5 py-3 text-sm font-bold text-plate transition-transform hover:-translate-y-0.5">
+              <ExternalLink className="h-4 w-4" /> All reviews on Google
+            </a>
+            <a href={GOOGLE_WRITE_REVIEW_URL} target="_blank" rel="noreferrer" className="flex items-center gap-2 rounded-full border border-ink/25 px-5 py-3 text-sm font-bold transition-colors hover:border-ink">
+              <PenLine className="h-4 w-4" /> Rode with us? Write a review
+            </a>
+          </div>
         </div>
 
         <div className="relative mx-auto grid w-full max-w-md [perspective:1400px]">
@@ -74,8 +92,8 @@ export function Receipts() {
                     key={idx}
                     className="col-start-1 row-start-1 min-w-0 cursor-grab active:cursor-grabbing"
                     style={{ zIndex: depth }}
-                    initial={{ opacity: 0, y: 40, rotate: TILT[idx] }}
-                    animate={{ opacity: 1, y: back * 16, scale: 1 - back * 0.04, rotate: top ? TILT[idx] * 0.4 : TILT[idx], rotateX: back * 4 }}
+                    initial={{ opacity: 0, y: 40, rotate: TILT[idx % TILT.length] }}
+                    animate={{ opacity: 1, y: back * 16, scale: 1 - back * 0.04, rotate: top ? TILT[idx % TILT.length] * 0.4 : TILT[idx % TILT.length], rotateX: back * 4 }}
                     exit={{ x: 420, rotate: 25, opacity: 0, transition: { duration: 0.5 } }}
                     transition={{ type: "spring", stiffness: 160, damping: 20 }}
                     drag={top ? "x" : false}
