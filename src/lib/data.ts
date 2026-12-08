@@ -115,12 +115,15 @@ const FAQS = [
   { q: "Which areas do you serve?", a: "Wagholi and the whole of Pune city for local rides, Pune Airport and Pune railway station transfers, and outstation trips anywhere in Maharashtra." },
 ];
 
-// Only facts a customer can check: hours, the Google rating (linked to the profile), the routes listed.
+// Only facts a customer can check: hours, and the Google rating and review count (linked to the
+// profile, dated in STATS_AS_OF). These don't update themselves: after new Google reviews, update
+// them in /admin (Stats) and change STATS_AS_OF.
 const STATS = [
   { value: 24, suffix: "×7", label: "Pickups, day and night" },
-  { value: 5, suffix: ".0★", label: "Rating on Google" },
-  { value: 8, suffix: "", label: "Outstation routes listed" },
+  { value: 5, suffix: ".0★", label: "Google rating" },
+  { value: 10, suffix: "", label: "Google reviews" },
 ];
+export const STATS_AS_OF = "8 Dec 2026";
 
 const DESTINATIONS = [
   { title: "Lonavala & Khandala", region: "Sahyadri ghats", image: "/images/lonavala.webp", blurb: "Monsoon waterfalls, Tiger's Leap and chikki on the way back." },

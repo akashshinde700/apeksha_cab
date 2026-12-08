@@ -5,7 +5,7 @@ import { motion } from "framer-motion";
 import { BadgeCheck, IndianRupee, Clock, Sparkles } from "lucide-react";
 import { useContent } from "./content-provider";
 import { Heading, Reveal } from "./motion";
-import { GOOGLE_REVIEWS_URL } from "@/lib/data";
+import { GOOGLE_REVIEWS_URL, STATS_AS_OF } from "@/lib/data";
 
 const PROMISES = [
   { icon: BadgeCheck, title: "Verified drivers", desc: "Every driver is background-checked before their first ride." },
@@ -65,7 +65,7 @@ export function Why() {
           ))}
         </motion.div>
         <p className="mt-4 text-right text-sm text-ink-soft">
-          Rating as shown on our{" "}
+          Google rating and reviews as on {STATS_AS_OF}. Live numbers on our{" "}
           <a href={GOOGLE_REVIEWS_URL} target="_blank" rel="noreferrer" className="font-bold text-wine underline-offset-4 hover:underline">
             Google profile (Apeksha Tours and Travels) →
           </a>
