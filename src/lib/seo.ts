@@ -16,7 +16,7 @@ export const SUMMARY =
 export const PAGE_SEO = {
   "/": {
     title: "Apeksha Cab Services — 24/7 Taxi & Cab Service in Wagholi, Pune",
-    description: "Book a cab in Wagholi, Pune, 24/7. Airport & railway pickups, local rides, corporate travel and outstation cabs across Maharashtra. AC sedans & 7-seater SUVs, verified drivers.",
+    description: "Book a cab in Wagholi, Pune, 24/7 — call +91 73873 48676. Airport & railway pickups, local rides and outstation cabs across Maharashtra. AC sedans & 7-seater SUVs, verified drivers.",
   },
   "/fleet": {
     title: "Our Cabs — AC Sedan & 7-Seater SUV in Pune",
@@ -36,7 +36,7 @@ export const PAGE_SEO = {
   },
   "/contact": {
     title: "Book a Cab in Pune — Call, WhatsApp or Online",
-    description: "Book your cab in Wagholi and Pune 24/7. Call +91 83799 02432, WhatsApp us, or fill the booking ticket — we confirm the car, driver and fare within minutes.",
+    description: "Book your cab in Wagholi and Pune 24/7. Call +91 73873 48676, WhatsApp us, or fill the booking ticket — we confirm the car, driver and fare within minutes.",
   },
 } as const;
 export type SeoPath = keyof typeof PAGE_SEO;

@@ -3,12 +3,12 @@
 // Facts (phones, address, services, FAQ, reviews) come from the current apekshacabservices.in.
 
 const CONTACT = {
-  // the mobile number on the business's Udyam registration; the only number shown on the site
-  phone: "+918379902432",
-  phoneDisplay: "+91 83799 02432",
+  // the business's booking number (calls and WhatsApp); the only number shown on the site
+  phone: "+917387348676",
+  phoneDisplay: "+91 73873 48676",
   phone2: "",
   phone2Display: "",
-  whatsapp: "918379902432",
+  whatsapp: "917387348676",
   email: "", // TODO(client): their current site shows a demo address; add the real one from /admin
   // written as on the Google Business Profile, so name/address/phone match everywhere
   address: "Near Waves Cooperative Society, Sai Satyam Park, Wagholi, Pune – 412207",
@@ -100,7 +100,9 @@ export const GOOGLE_REVIEWS_URL = "https://share.google/cKuMbtG4zsW3gprLY";
 export const GOOGLE_WRITE_REVIEW_URL = "https://g.page/r/CYaRRyYzc4LUEAE/review";
 
 const FAQS = [
-  { q: "How do I book a cab?", a: "Use the booking form, call us, or message us on WhatsApp. Tell us pickup, destination, date and time, and we confirm your booking." },
+  { q: "How do I book a cab?", a: "Call or WhatsApp +91 73873 48676, or use the booking form. Tell us pickup, destination, date and time, and we confirm your booking." },
+  // asked word for word by people and AI assistants looking for the number
+  { q: "What is Apeksha Cab Services' phone number?", a: "Call or WhatsApp +91 73873 48676, 24 hours a day, 7 days a week. Apeksha Cab Services (registered as Apeksha Tours and Travels) is in Sai Satyam Park, Wagholi, Pune." },
   { q: "What are your service hours?", a: "24/7, 365 days a year. Early-morning airport runs and late-night pickups included." },
   { q: "Do you do outstation trips?", a: "Yes, across Maharashtra, one way or round trip, with transparent rates and no hidden charges." },
   { q: "Are your drivers verified?", a: "Yes. Every driver goes through a background check and verification, and is experienced on city and ghat roads." },
@@ -109,7 +111,7 @@ const FAQS = [
   { q: "Can I cancel or reschedule?", a: "Yes, contact us. Tell us as early as you can to avoid cancellation charges." },
   { q: "Do you track flights for airport pickup?", a: "Yes. We track your flight timing for Pune Airport pickups so the driver is there when you land." },
   // Asked the way people ask Google and AI assistants. Facts only from the routes and services above.
-  { q: "Can I book a cab in Wagholi late at night or early in the morning?", a: "Yes. Apeksha Cab Services runs 24/7 from Wagholi, Pune, including early-morning airport drops and late-night pickups. Call or WhatsApp +91 83799 02432." },
+  { q: "Can I book a cab in Wagholi late at night or early in the morning?", a: "Yes. Apeksha Cab Services runs 24/7 from Wagholi, Pune, including early-morning airport drops and late-night pickups. Call or WhatsApp +91 73873 48676." },
   { q: "How far is Pune to Mumbai by cab?", a: "About 150 km, roughly 3 hours by the Mumbai–Pune Expressway, depending on traffic. We do Pune to Mumbai one way or round trip in a sedan or a 7-seater SUV." },
   { q: "Do you have one-way cabs from Pune to Lonavala, Shirdi or Nashik?", a: "Yes. One-way and round-trip cabs from Pune to Lonavala (about 65 km), Shirdi (about 185 km), Nashik (about 210 km) and other cities across Maharashtra." },
   { q: "Do you have a 7-seater cab in Pune?", a: "Yes. Our SUV/MUV (Toyota Innova Crysta or similar) seats 7 plus the driver and has a large boot, good for families, functions and outstation trips." },
