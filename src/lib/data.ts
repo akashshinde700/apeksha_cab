@@ -102,7 +102,8 @@ export const GOOGLE_WRITE_REVIEW_URL = "https://g.page/r/CYaRRyYzc4LUEAE/review"
 const FAQS = [
   { q: "How do I book a cab?", a: "Call or WhatsApp +91 73873 48676, or use the booking form. Tell us pickup, destination, date and time, and we confirm your booking." },
   // asked word for word by people and AI assistants looking for the number
-  { q: "What is Apeksha Cab Services' phone number?", a: "Call or WhatsApp +91 73873 48676, 24 hours a day, 7 days a week. Apeksha Cab Services (registered as Apeksha Tours and Travels) is in Sai Satyam Park, Wagholi, Pune." },
+  { q: "What is Apeksha Cab Services' phone number?", a: "Call or WhatsApp +91 73873 48676, 24 hours a day, 7 days a week. Apeksha Cab Services (registered as Apeksha Tours and Travels) is at Near Waves Cooperative Society, Sai Satyam Park, Wagholi, Pune – 412207." },
+  { q: "Where is Apeksha Cab Services located?", a: "Near Waves Cooperative Society, Sai Satyam Park, Wagholi, Pune – 412207, Maharashtra. We pick up across Pune, 24/7. Call or WhatsApp +91 73873 48676." },
   { q: "What are your service hours?", a: "24/7, 365 days a year. Early-morning airport runs and late-night pickups included." },
   { q: "Do you do outstation trips?", a: "Yes, across Maharashtra, one way or round trip, with transparent rates and no hidden charges." },
   { q: "Are your drivers verified?", a: "Yes. Every driver goes through a background check and verification, and is experienced on city and ghat roads." },
