@@ -3,7 +3,7 @@
 import { Suspense, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
-import { Briefcase, Camera, Car, Clock, MapPin, MessageCircle, Mountain, Phone, Plane, Ticket, TrainFront } from "lucide-react";
+import { Briefcase, Camera, Car, Clock, MapPin, MessageCircle, Mountain, Phone, Plane, Ticket, TrainFront, Mail } from "lucide-react";
 import { useContent } from "./content-provider";
 import { BookingForm } from "./booking-form";
 import { waLink } from "@/lib/whatsapp";
@@ -136,6 +136,11 @@ export function BaseCard() {
           <p className="mt-4 flex gap-2 text-stone/75">
             <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-plate" /> {contact.address}
           </p>
+          {contact.email && (
+            <a href={`mailto:${contact.email}`} className="mt-3 flex gap-2 break-all text-stone/75 hover:text-plate">
+              <Mail className="mt-0.5 h-5 w-5 shrink-0 text-plate" /> {contact.email}
+            </a>
+          )}
         </div>
         <div className="grid grid-cols-7 gap-1 text-center font-mono text-[0.6rem] uppercase tracking-wider">
           {["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map((d) => (
